@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Book Management System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'books:book_list' %}">
+                <span class="brand-mark">B</span>
+                <span>
+                    <strong>Book Management</strong>
+                    <small>Django MVT &middot; CRUD with the ORM</small>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'books:book_list' %}">All Books</a>
+                <a class="btn btn-primary btn-sm" href="{% url 'books:book_create' %}">+ Add Book</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Book Management System &mdash; Django Model &middot; View &middot; Template
+        </div>
+    </footer>
+</body>
+</html>

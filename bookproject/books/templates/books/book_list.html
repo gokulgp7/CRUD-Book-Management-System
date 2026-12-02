@@ -1,0 +1,54 @@
+{% extends "books/base.html" %}
+
+{% block title %}All Books | Book Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Book Library</h1>
+        <p class="muted">
+            {% with count=books|length %}
+                {{ count }} book{{ count|pluralize }} in the collection.
+            {% endwith %}
+        </p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'books:book_create' %}">+ Add New Book</a>
+</section>
+
+{% if books %}
+<div class="card table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th class="right">Price (&#8377;)</th>
+                <th class="right">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td class="muted">{{ forloop.counter }}</td>
+                <td><strong>{{ book.title }}</strong></td>
+                <td>{{ book.author }}</td>
+                <td class="right price">&#8377;{{ book.price }}</td>
+                <td class="right actions">
+                    <a class="btn btn-ghost btn-sm" href="{% url 'books:book_update' book.pk %}">Edit</a>
+                    <a class="btn btn-danger-ghost btn-sm" href="{% url 'books:book_delete' book.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card empty-state">
+    <div class="empty-icon">&#128218;</div>
+    <h2>No books yet</h2>
+    <p class="muted">Start your collection by adding the first book.</p>
+    <a class="btn btn-primary" href="{% url 'books:book_create' %}">Add Your First Book</a>
+</div>
+{% endif %}
+{% endblock %}

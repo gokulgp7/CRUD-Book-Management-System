@@ -1,0 +1,38 @@
+[
+  {
+    "model": "books.book",
+    "pk": 1,
+    "fields": {
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "price": 350
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 2,
+    "fields": {
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "price": 499
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 3,
+    "fields": {
+      "title": "Wings of Fire",
+      "author": "A. P. J. Abdul Kalam",
+      "price": 275
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 4,
+    "fields": {
+      "title": "Introduction to Algorithms",
+      "author": "Thomas H. Cormen",
+      "price": 1250
+    }
+  }
+]

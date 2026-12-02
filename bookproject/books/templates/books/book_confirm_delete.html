@@ -1,0 +1,34 @@
+{% extends "books/base.html" %}
+
+{% block title %}Delete Book | Book Management System{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Delete Book</h1>
+        <p class="muted">This action cannot be undone.</p>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'books:book_list' %}">&larr; Back to list</a>
+</section>
+
+<div class="card form-card danger-card">
+    <p>Are you sure you want to delete this book?</p>
+
+    <dl class="details">
+        <dt>Title</dt>
+        <dd>{{ book.title }}</dd>
+        <dt>Author</dt>
+        <dd>{{ book.author }}</dd>
+        <dt>Price</dt>
+        <dd>&#8377;{{ book.price }}</dd>
+    </dl>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete Book</button>
+            <a class="btn btn-ghost" href="{% url 'books:book_list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
